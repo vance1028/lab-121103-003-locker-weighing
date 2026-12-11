@@ -1,0 +1,5 @@
+scenario,reservation,area,capacity,start,end,effect
+boundary,side-L,side-counter,6,17,28,empty-certified
+boundary,small-B,side-counter,4,25,28,assist-once
+boundary,large-J,301+302,20,39,48,needs-both
+boundary,late-B,L,4,42,45,compare-reservation

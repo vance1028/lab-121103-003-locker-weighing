@@ -1,0 +1,9 @@
+scenario,id,revision,arrival,packet,tag_kind,physical_lo,physical_hi,possible_serials
+boundary,F11,1,14,11,arrival-frame,2,4,boxed-J+boxed-K
+boundary,F12,1,14,12,arrival-frame,4,6,boxed-J+boxed-K
+boundary,F11,2,31,11,arrival-frame,2,4,boxed-J
+boundary,F11,2,32,11,arrival-frame,2,4,boxed-J
+boundary,T13,1,16,13,temporary-lift,13,16,boxed-J+boxed-K
+boundary,S16,1,36,16,old-claim,27,34,boxed-K
+boundary,S15,1,36,15,old-claim,29,33,boxed-J
+boundary,L40,1,46,17,new-claim,40,46,boxed-C

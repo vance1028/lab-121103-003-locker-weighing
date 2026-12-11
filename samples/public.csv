@@ -1,0 +1,10 @@
+trial,operation,device,subject,value,time
+normal,reserve,admin,301,large,6
+boundary,register,admin,301,occupied,6
+boundary,hold,admin,302,old-pickup,12
+boundary,request,admin,smallbox,side-counter,18
+boundary,request,admin,largebox,301+302,21
+boundary,retare,admin,left,right,22
+boundary,pickup,student,smallbox,side-counter,25
+boundary,begin-pickup,student,largebox,301+302,40
+boundary,request,student,smallbox,left,42

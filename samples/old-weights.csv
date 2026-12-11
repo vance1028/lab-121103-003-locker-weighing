@@ -1,0 +1,6 @@
+scenario,receipt,revision,box,grid,kind,valid_at,lower,upper,actual_arrival
+boundary,WP1,1,boxed-J,inspect-only,tared-net,0,9.8,10.4,2
+boundary,WP2,1,boxed-K,inspect-only,tared-net,0,9.5,10.5,2
+boundary,WP1,2,boxed-J,inspect-only,tared-net,0,9.9,10.1,32
+boundary,WP1,2,boxed-J,inspect-only,tared-net,0,9.9,10.1,33
+boundary,WPC,1,boxed-C,301+302,claimed-net,46,19.8,20.2,47

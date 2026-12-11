@@ -1,0 +1,7 @@
+scenario,phase,scale,zero_lower,zero_upper,gain_lower,gain_upper,start,end
+normal,1,L,1100,1100,1,1,0,40
+normal,1,R,2200,2200,1,1,0,40
+boundary,1,L,1099,1102,0.95,1.05,0,21
+boundary,1,R,2198,2201,0.95,1.05,0,21
+boundary,2,L,1100,1100,0.99,1.01,22,48
+boundary,2,R,2200,2200,0.99,1.01,22,48

@@ -1,0 +1,11 @@
+scenario,run,checkpoint_time,arrival,kind,id,reference
+boundary,W1,24,24,checkpoint,early,P25
+boundary,W1,27,27,resume,early,P25
+boundary,W1,25,25,claim,P25,small-B
+boundary,W1,25,28,claim,P25,small-B
+boundary,W2,30,31,correct,F11,F11r2
+boundary,W2,34,36,release,Q14,S16
+boundary,W2,33,36,release,Q19,S15
+boundary,W2,39,39,grant,L40,large-J
+boundary,W2,46,46,claim,L40,large-J
+boundary,W2,42,42,query,P42,late-B

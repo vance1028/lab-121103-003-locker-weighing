@@ -1,0 +1,5 @@
+scenario,id,grid,box,begin,end,status
+boundary,Q14,302,boxed-K,10,28,issued
+boundary,Q14,302,boxed-K,27,34,collected
+boundary,Q19,301,boxed-J,0,33,awaiting
+boundary,Q19,301,boxed-J,29,33,collected

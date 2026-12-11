@@ -1,0 +1,6 @@
+scenario,serial,local_barcode,mass_lo,mass_hi,handling
+normal,boxed-J,118,9.8,10.2,arrivals
+normal,boxed-K,119,9.8,10.2,arrivals
+boundary,boxed-J,118,9.7,10.4,arrivals
+boundary,boxed-K,118,9.5,10.5,onward
+boundary,boxed-C,210,19.8,20.2,large

@@ -1,0 +1,10 @@
+orientation,tray_family,placement,min_load,max_load
+J,return-cradle,L,0,4
+J,return-cradle,upper-shelf,0,4
+K,return-cradle,lower-shelf,0,4
+K,return-cradle,M,0,4
+J,assist-cradle,lower-shelf,0,5
+J,assist-cradle,upper-shelf,0,4
+J,assist-cradle,L,0,4
+K,assist-cradle,M,0,3
+K,assist-cradle,upper-shelf,0,4

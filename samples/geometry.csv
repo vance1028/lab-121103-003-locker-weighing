@@ -1,0 +1,8 @@
+grid,left_support,right_support,overlap,real_capacity
+301,L,R,0.50,12
+302,L,R,0.35,13
+L,L,none,0,6
+R,none,R,0,9
+upper-shelf,none,R,0,4
+lower-shelf,none,R,0,5
+M,none,none,0,4
