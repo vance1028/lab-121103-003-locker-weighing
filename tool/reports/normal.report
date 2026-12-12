@@ -1,0 +1,51 @@
+=== offline bench reconciliation: scenario=normal ===
+observation_stream=/workspace/samples/normal.tsv
+
+[firmware]
+  v1 elf=/workspace/build/endpoint-v1 launched=yes exit=0
+    accepted packet=11 tick=1
+    accepted packet=12 tick=7
+    cut_count=2
+  v2 elf=/workspace/build/endpoint-v2 launched=yes exit=0
+    accepted packet=11 tick=1
+    accepted packet=12 tick=7
+    cut_count=2
+  builds_agree_stdout=yes builds_agree_exit=yes
+  model_matches_v1=yes model_matches_v2=yes
+
+[scale-force-trace]
+  tick=3 packet=11 stage=3 dev=L epoch=1 raw=1220 zero=[1100.000,1100.000] gain=[1.000,1.000] residual=[0.000,0.000] total_force=[119.400,120.600]
+  tick=4 packet=11 stage=4 dev=R epoch=1 raw=2325 zero=[2200.000,2200.000] gain=[1.000,1.000] residual=[0.000,0.000] total_force=[124.400,125.600]
+  tick=9 packet=12 stage=3 dev=L epoch=1 raw=1224 zero=[1100.000,1100.000] gain=[1.000,1.000] residual=[0.000,0.050] total_force=[123.350,124.600]
+  tick=10 packet=12 stage=4 dev=R epoch=1 raw=2332 zero=[2200.000,2200.000] gain=[1.000,1.000] residual=[0.000,0.050] total_force=[131.350,132.600]
+
+[door-cycles]
+  packet=11 open=1 close=5 barcode_tick=2 verdict=indeterminate same_clock=yes net_L=[0.000,0.000] net_R=[0.000,0.000]
+  packet=12 open=7 close=11 barcode_tick=8 verdict=indeterminate same_clock=yes net_L=[0.000,0.000] net_R=[0.000,0.000]
+
+[occupancy-hypotheses] count=1
+  hypothesis[0] all-shared-grids-empty
+  proven_empty=
+  proven_occupied=
+  not_provable_empty=301,302,L,R,upper-shelf,lower-shelf,M
+
+[grid-weight-change]
+
+[ledger]
+
+[continuity]
+
+[final-grid-status]
+  301=not-provable-empty
+  302=not-provable-empty
+  L=not-provable-empty
+  M=not-provable-empty
+  R=not-provable-empty
+  lower-shelf=not-provable-empty
+  upper-shelf=not-provable-empty
+
+[identity-audit]
+  barcode=118 serials=boxed-J
+  barcode=119 serials=boxed-K
+
+SUMMARY scenario=normal fw_exit_v1=0 fw_exit_v2=0 fw_agree=1 model_match=1 cycles=2 hypotheses=1 proven_empty=0 not_provable_empty=7 ledger_entries=0 continuity_entries=0

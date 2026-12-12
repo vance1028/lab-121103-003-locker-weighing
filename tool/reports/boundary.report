@@ -1,0 +1,139 @@
+=== offline bench reconciliation: scenario=boundary ===
+observation_stream=/workspace/samples/boundary.tsv
+
+[firmware]
+  v1 elf=/workspace/build/endpoint-v1 launched=yes exit=0
+    accepted packet=11 tick=1
+    accepted packet=12 tick=3
+    accepted packet=13 tick=12
+    accepted packet=16 tick=27
+    accepted packet=15 tick=29
+    accepted packet=17 tick=40
+    accepted packet=17 tick=41
+    cut_count=6
+  v2 elf=/workspace/build/endpoint-v2 launched=yes exit=0
+    accepted packet=11 tick=1
+    accepted packet=12 tick=3
+    accepted packet=13 tick=12
+    accepted packet=16 tick=27
+    accepted packet=15 tick=29
+    accepted packet=17 tick=40
+    accepted packet=17 tick=41
+    cut_count=6
+  builds_agree_stdout=yes builds_agree_exit=yes
+  model_matches_v1=yes model_matches_v2=yes
+
+[scale-force-trace]
+  tick=4 packet=11 stage=3 dev=L epoch=1 raw=1230 zero=[1099.000,1102.000] gain=[0.950,1.050] residual=[0.000,0.000] total_force=[121.333,138.526]
+  tick=6 packet=11 stage=4 dev=R epoch=1 raw=2343 zero=[2198.000,2201.000] gain=[0.950,1.050] residual=[0.000,0.000] total_force=[134.667,153.263]
+  tick=7 packet=12 stage=3 dev=L epoch=1 raw=1234 zero=[1099.000,1102.000] gain=[0.950,1.050] residual=[0.000,0.000] total_force=[125.143,142.737]
+  tick=8 packet=12 stage=4 dev=R epoch=1 raw=2344 zero=[2198.000,2201.000] gain=[0.950,1.050] residual=[0.000,0.000] total_force=[135.619,154.316]
+  tick=14 packet=13 stage=3 dev=L epoch=1 raw=1229 zero=[1099.000,1102.000] gain=[0.950,1.050] residual=[0.000,0.000] total_force=[120.381,137.474]
+  tick=15 packet=13 stage=4 dev=R epoch=1 raw=2339 zero=[2198.000,2201.000] gain=[0.950,1.050] residual=[0.000,0.000] total_force=[130.857,149.053]
+  tick=22 packet=14 stage=6 dev=L epoch=2 raw=1241 zero=[1100.000,1100.000] gain=[0.990,1.010] residual=[0.000,1.400] total_force=[137.624,143.030]
+  tick=23 packet=14 stage=7 dev=R epoch=2 raw=2346 zero=[2200.000,2200.000] gain=[0.990,1.010] residual=[0.000,0.800] total_force=[143.168,148.081]
+  tick=31 packet=15 stage=3 dev=L epoch=2 raw=1226 zero=[1100.000,1100.000] gain=[0.990,1.010] residual=[0.000,1.400] total_force=[122.772,127.879]
+    note=phase-1 channel observed under phase-2 calibration
+  tick=32 packet=15 stage=4 dev=R epoch=2 raw=2331 zero=[2200.000,2200.000] gain=[0.990,1.010] residual=[0.000,0.800] total_force=[128.317,132.929]
+    note=phase-1 channel observed under phase-2 calibration
+  tick=36 packet=16 stage=3 dev=L epoch=2 raw=1226 zero=[1100.000,1100.000] gain=[0.990,1.010] residual=[0.000,1.400] total_force=[122.772,127.879]
+    note=phase-1 channel observed under phase-2 calibration
+  tick=37 packet=16 stage=4 dev=R epoch=2 raw=2331 zero=[2200.000,2200.000] gain=[0.990,1.010] residual=[0.000,0.800] total_force=[128.317,132.929]
+    note=phase-1 channel observed under phase-2 calibration
+  tick=43 packet=17 stage=3 dev=L epoch=2 raw=1235 zero=[1100.000,1100.000] gain=[0.990,1.010] residual=[0.000,1.400] total_force=[131.683,136.970]
+    note=phase-1 channel observed under phase-2 calibration
+  tick=44 packet=17 stage=4 dev=R epoch=2 raw=2342 zero=[2200.000,2200.000] gain=[0.990,1.010] residual=[0.000,0.800] total_force=[139.208,144.040]
+    note=phase-1 channel observed under phase-2 calibration
+
+[door-cycles]
+  packet=11 open=1 close=9 barcode_tick=2 verdict=entry same_clock=yes net_L=[0.000,0.000] net_R=[0.000,0.000]
+    tag id=F11 rev=1 kind=arrival-frame physical=[2.000,4.000] serials=boxed-J+boxed-K
+    tag id=F11 rev=2 kind=arrival-frame physical=[2.000,4.000] serials=boxed-J
+    tag id=F11 rev=2 kind=arrival-frame physical=[2.000,4.000] serials=boxed-J
+    evidence=entry evidenced by arrival/claim witness
+  packet=12 open=3 close=10 barcode_tick=5 verdict=entry same_clock=yes net_L=[0.000,0.000] net_R=[0.000,0.000]
+    tag id=F12 rev=1 kind=arrival-frame physical=[4.000,6.000] serials=boxed-J+boxed-K
+    evidence=entry evidenced by arrival/claim witness
+  packet=13 open=12 close=16 barcode_tick=13 verdict=indeterminate same_clock=yes net_L=[0.000,0.000] net_R=[0.000,0.000]
+    tag id=T13 rev=1 kind=temporary-lift physical=[13.000,16.000] serials=boxed-J+boxed-K
+  packet=16 open=27 close=34 barcode_tick=28 verdict=exit same_clock=yes net_L=[0.000,0.000] net_R=[0.000,0.000]
+    tag id=S16 rev=1 kind=old-claim physical=[27.000,34.000] serials=boxed-K
+    evidence=exit evidenced by old-claim pickup witness
+  packet=15 open=29 close=33 barcode_tick=30 verdict=exit same_clock=yes net_L=[0.000,0.000] net_R=[0.000,0.000]
+    tag id=S15 rev=1 kind=old-claim physical=[29.000,33.000] serials=boxed-J
+    evidence=exit evidenced by old-claim pickup witness
+  packet=17 open=40 close=46 barcode_tick=42 verdict=entry same_clock=yes net_L=[0.000,0.000] net_R=[0.000,0.000]
+    tag id=L40 rev=1 kind=new-claim physical=[40.000,46.000] serials=boxed-C
+    evidence=entry evidenced by arrival/claim witness
+
+[occupancy-hypotheses] count=3
+  hypothesis[0] all-shared-grids-empty
+  hypothesis[1] 301=boxed-C
+  hypothesis[2] 302=boxed-C
+  proven_empty=
+  proven_occupied=
+  not_provable_empty=301,302,L,R,upper-shelf,lower-shelf,M
+
+[grid-weight-change]
+  grid=301 actual_change=[-10.129,0.436]
+  grid=302 actual_change=[-12.847,0.567]
+
+[external-weight-evidence]
+  receipt=WP1 rev=1 box=boxed-J grid=inspect-only kind=tared-net valid_at=0 net=[9.800,10.400] arrived=2 NOTE=external-load,not-a-grid-proof
+  receipt=WP2 rev=1 box=boxed-K grid=inspect-only kind=tared-net valid_at=0 net=[9.500,10.500] arrived=2 NOTE=external-load,not-a-grid-proof
+  receipt=WP1 rev=2 box=boxed-J grid=inspect-only kind=tared-net valid_at=0 net=[9.900,10.100] arrived=32 NOTE=external-load,not-a-grid-proof
+  receipt=WP1 rev=2 box=boxed-J grid=inspect-only kind=tared-net valid_at=0 net=[9.900,10.100] arrived=33 NOTE=external-load,not-a-grid-proof
+  receipt=WPC rev=1 box=boxed-C grid=301+302 kind=claimed-net valid_at=46 net=[19.800,20.200] arrived=47
+  late-correction receipt=WPC valid_at=46 arrived=47 (only unfulfilled space re-checked)
+
+[ledger]
+  tick=18 id=H18 kind=hold decision=held state=requested grids=L+R+M :: hold registered on L+R+M
+  tick=19 id=E19 kind=request decision=refused state=requested grids=L :: request queued unissued: L emptiness not provable
+  tick=19.50 id=H21 kind=hold decision=held state=requested grids=L+R+M :: hold registered on L+R+M
+  tick=20 id=E20 kind=request decision=refused state=requested grids=R :: request queued unissued: R emptiness not provable
+  tick=21 id=E20 kind=attempt-issue decision=refused state=attempted grids=R :: attempt cannot be granted: R emptiness not provable
+  tick=22 id=E22 kind=request decision=deferred state=attempted grids=upper-shelf :: admin exclusive window [22,38]; door operation deferred
+  tick=23 id=E22 kind=issue decision=deferred state=attempted grids=upper-shelf :: admin exclusive window [22,38]; door operation deferred
+  tick=24 id=E24 kind=request decision=deferred state=attempted grids=L :: admin exclusive window [22,38]; door operation deferred
+  tick=25 id=E24 kind=attempt-issue decision=deferred state=attempted grids=L :: admin exclusive window [22,38]; door operation deferred
+  tick=30 id=H21 kind=expire decision=expired state=expired grids=L+R+M :: uncollected reservation expired at 30
+  tick=32 id=F11 kind=revision decision=revised state=requested grids=L+R :: re-identification correction recorded; no ticket re-issued
+  tick=33 id=E33 kind=request decision=deferred state=attempted grids=lower-shelf :: admin exclusive window [22,38]; door operation deferred
+  tick=34 id=E33 kind=attempt-issue decision=deferred state=attempted grids=lower-shelf :: admin exclusive window [22,38]; door operation deferred
+  tick=35 id=E22 kind=query decision=query-only state=attempted grids=upper-shelf :: query against live ticket; no state change
+  tick=38 id=E22 kind=redeem decision=refused state=attempted grids=upper-shelf :: no issued ticket for E22 (only a attempted); original record retained and still queryable
+  tick=39 id=X39 kind=request decision=refused state=requested grids=301+302 :: request queued unissued: 301 not proven empty under evidence
+  tick=41 id=H18 kind=redeem decision=refused state=requested grids=L+R+M :: no issued ticket for H18 (only a requested); original record retained and still queryable
+  tick=42 id=H18 kind=redeem decision=refused state=requested grids=L+R+M :: no issued ticket for H18 (only a requested); original record retained and still queryable
+
+[continuity]
+  tick=24 id=early stream=W1:checkpoint decision=query-only :: W1 checkpoint/resume at 24
+  tick=27 id=early stream=W1:resume decision=query-only :: W1 checkpoint/resume at 27
+  tick=25 id=P25 stream=W1:claim decision=held :: claim retained against prior promise
+  tick=28 id=P25 stream=W1:claim decision=held :: claim retained against prior promise
+  tick=31 id=F11 stream=W2:correct decision=revised :: late weight correction F11r2; only unfulfilled space re-checked
+  tick=36 id=Q14 stream=W2:release decision=duplicate :: old-claim pickup release recorded
+  tick=36 id=Q19 stream=W2:release decision=duplicate :: old-claim pickup release recorded
+  tick=39 id=L40 stream=W2:grant decision=granted :: grant of large-J under late evidence
+  tick=46 id=L40 stream=W2:claim decision=held :: claim retained against prior promise
+  tick=42 id=P42 stream=W2:query decision=query-only :: continuity query
+
+[final-grid-status]
+  301=released(Q19)
+  302=released(Q14)
+  L=expired(H21)
+  M=expired(H21)
+  R=expired(H21)
+  lower-shelf=reserved(E33)
+  side-counter=empty-certified
+  upper-shelf=reserved(E22)
+
+[identity-audit]
+  barcode=118 serials=boxed-J,boxed-K DUP-SHORT-BARCODE (identity tracked by serial/packet)
+  barcode=210 serials=boxed-C
+  old-claim Q14 box=boxed-K grid=302 status=issued window=[10,28] queryable=yes
+  old-claim Q14 box=boxed-K grid=302 status=collected window=[27,34] queryable=yes
+  old-claim Q19 box=boxed-J grid=301 status=awaiting window=[0,33] queryable=yes
+  old-claim Q19 box=boxed-J grid=301 status=collected window=[29,33] queryable=yes
+
+SUMMARY scenario=boundary fw_exit_v1=0 fw_exit_v2=0 fw_agree=1 model_match=1 cycles=6 hypotheses=3 proven_empty=0 not_provable_empty=7 ledger_entries=18 continuity_entries=10
